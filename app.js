@@ -226,16 +226,6 @@ document.addEventListener("click", e => {
   }
 });
 
-const orbit = $(".orbit");
-const hero = $(".hero");
-hero.addEventListener("pointermove", e => {
-  if (e.pointerType !== "mouse" || reduce.matches) return;
-  orbit.style.setProperty("--ox", ((e.clientX / innerWidth - .5) * 38) + "px");
-  orbit.style.setProperty("--oy", ((e.clientY / innerHeight - .5) * 26) + "px");
-});
-hero.addEventListener("pointerleave", () => {
-  orbit.style.removeProperty("--ox"); orbit.style.removeProperty("--oy");
-});
 const navLinks = $$(".topline nav a");
 const sectionTargets = navLinks.map(a => $(a.hash));
 let pending = false;

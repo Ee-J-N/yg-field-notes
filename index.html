@@ -7,26 +7,13 @@
   <meta name="description" content="安全现场：YG 的网络安全笔记、实验复盘与观点。">
   <title>安全现场 / YG 的网络安全博客</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="motion.css">
-  <script>
-    try {
-      const params = new URLSearchParams(location.search);
-      if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
-          !location.hash && !params.has("post") &&
-          (params.get("motion") === "1" || !sessionStorage.getItem("field-intro-v2"))) {
-        document.documentElement.classList.add("with-intro");
-        setTimeout(() => document.documentElement.classList.remove("with-intro"), 1850);
-        sessionStorage.setItem("field-intro-v2", "1");
-      }
-    } catch {}
-  </script>
+  <link rel="stylesheet" href="style.css?v=2">
+  <link rel="stylesheet" href="motion.css?v=2">
   <script src="posts.js" defer></script>
-  <script src="app.js" defer></script>
-  <script src="motion.js" defer></script>
+  <script src="app.js?v=2" defer></script>
+  <script src="motion.js?v=2" defer></script>
 </head>
 <body>
-  <div class="opening" aria-hidden="true"><i></i><i></i><div class="opening-seam"><span>FIELD NOTES / YG</span></div></div>
   <a class="skip" href="#archive">跳至文章归档</a>
   <header class="topbar">
     <div class="topline shell">
@@ -42,48 +29,15 @@
   </header>
 
   <main id="top">
-    <section class="hero">
-      <div class="hero-grid shell">
-        <div class="hero-index mono"><span><i></i> YG / INDEPENDENT SECURITY JOURNAL</span><span>VOL. 01 &nbsp; / &nbsp; 网络安全手记</span></div>
-        <div class="orbit" aria-hidden="true">
-          <img src="assets/orbit.svg" class="orbit-image" alt="">
-          <span class="orbit-label mono">FIG. 01<br>SIGNAL TRACE</span>
-          <span class="orbit-coordinate mono">[ 31° / 07° ]</span>
-        </div>
-        <div class="hero-main">
-          <h1><span class="headline-mask"><span>SECURITY</span></span><span class="headline-mask"><span>FIELD <b>NOTES</b></span></span></h1>
-          <div class="hero-sub"><strong>安全现场</strong><em>/</em><span>YG 的网络安全博客</span></div>
-          <div class="hero-meta mono">
-            <span>01 / NOTES <b>学习笔记</b></span>
-            <span>02 / LAB LOG <b>实验复盘</b></span>
-            <span>03 / OPINION <b>个人观点</b></span>
-          </div>
-        </div>
-        <div class="hero-bottom">
-          <div class="index-panel" aria-label="按栏目浏览文章">
-            <div class="panel-label mono"><span>QUICK INDEX</span><span>01–03</span></div>
-            <div class="panel-buttons">
-              <button data-jump="笔记"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M4 3 32 25 M32 3 4 25"/></svg><span>笔记</span></button>
-              <button data-jump="复盘"><svg viewBox="0 0 36 28" aria-hidden="true"><circle cx="18" cy="14" r="8" fill="currentColor" stroke="none"/></svg><span>复盘</span></button>
-              <button data-jump="观点"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M12 3v22m12-22v22"/></svg><span>观点</span></button>
-            </div>
-          </div>
-          <p>给同行和同学的网络安全手记。<br><span>记录看到了什么，也记录为什么这样判断。</span></p>
-          <a class="explore mono" href="#featured"><span>SCROLL TO EXPLORE<br><strong>向下探索</strong></span><i>↓</i></a>
-        </div>
-        <span class="registration" aria-hidden="true">+</span>
-      </div>
-    </section>
-
     <section id="featured" class="featured">
       <div class="shell">
         <div class="chapter mono"><span><b>01</b> / FEATURED FILES</span><span>CURATED BY YG <i></i></span></div>
-        <div class="featured-title" data-reveal="heading">
-          <h2><span>SELECTED <em>FILES</em></span></h2>
+        <div class="featured-title">
+          <h1>SELECTED <em>FILES</em></h1>
           <p>精选档案 <span>/</span> 从一篇笔记开始</p>
         </div>
         <div class="carousel" aria-label="精选文章轮播">
-          <div id="card-stage" class="card-stage" data-reveal="deck"></div>
+          <div id="card-stage" class="card-stage"></div>
           <div class="deck-controls">
             <span class="deck-hint mono">←→ &nbsp; <span>拖动、滑动或用方向键切换</span></span>
             <div id="deck-dots" class="deck-dots" aria-label="选择精选文章"></div>
