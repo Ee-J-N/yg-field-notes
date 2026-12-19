@@ -1,0 +1,54 @@
+:root{--editorial-ease:cubic-bezier(.19,.75,.2,1)}
+.opening{display:none}
+.headline-mask,.featured-title h2,.archive-heading h2,.footer-inner h2{overflow:hidden;overflow:clip}
+.hero h1 .headline-mask{padding-block:.075em;margin-block:-.075em}
+.hero h1 .headline-mask+.headline-mask{margin-top:.045em}
+.featured-title h2,.archive-heading h2,.footer-inner h2{padding-block:.055em;margin-block:-.055em}
+.featured-title h2>span,.archive-heading h2>span,.footer-inner h2>span{display:block;white-space:nowrap}
+.archive-heading h2{font-size:clamp(35px,7.4vw,96px)}
+.opening,.opening>i{position:fixed;inset:0;pointer-events:none}
+.opening{z-index:50;overflow:hidden}
+.with-intro .opening{display:block;animation:opening-retire 1.68s step-end both}
+.opening>i{background:#20231f;animation:sheet-up 1.07s .12s var(--editorial-ease) both;bottom:50%}
+.opening>i:nth-child(2){top:50%;bottom:0;animation-name:sheet-down}
+.opening-seam{position:absolute;left:var(--gutter);right:var(--gutter);top:50%;color:#eaa48f;border-top:1px solid #cb6e59;transform-origin:left;animation:seam .64s ease both}
+.opening-seam span{display:block;margin-top:8px;font:10px var(--mono);letter-spacing:.18em}
+.with-intro .hero h1 .headline-mask>span{animation:ink-rise .95s .27s var(--editorial-ease) both}
+.with-intro .hero h1 .headline-mask+.headline-mask>span{animation-delay:.4s;animation-duration:1.03s}
+.with-intro .hero-index,.with-intro .hero-sub,.with-intro .hero-meta,.with-intro .hero-bottom{animation:quiet-rise .7s .62s var(--editorial-ease) both}
+.with-intro .hero-index{animation-delay:.41s}
+.with-intro .hero-meta{animation-delay:.69s}
+.with-intro .hero-bottom{animation-delay:.78s}
+.with-intro .orbit-image{animation:orbit-unveil 1.16s .33s var(--editorial-ease) both}
+@keyframes opening-retire{to{visibility:hidden}}
+@keyframes sheet-up{to{transform:translateY(-101%)}}
+@keyframes sheet-down{to{transform:translateY(101%)}}
+@keyframes seam{0%{opacity:0;transform:scaleX(.12)}40%{opacity:1;transform:scaleX(1)}100%{opacity:0;transform:scaleX(1)}}
+@keyframes ink-rise{from{transform:translate3d(.11em,115%,0) scaleY(.66);transform-origin:left bottom}60%{transform:translate3d(0,0,0) scaleY(.96)}to{transform:translate3d(0,0,0) scaleY(1)}}
+@keyframes quiet-rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes orbit-unveil{from{opacity:.22;transform:translate3d(5%,3%,0) scale(.93);clip-path:inset(18% 0 29% 39%)}to{opacity:1;transform:none;clip-path:inset(0)}}
+.motion-heading:not(.unveiled) h2>span{transform:translate3d(.1em,112%,0) scaleY(.86);transform-origin:left bottom}
+.motion-heading h2>span{transition:transform .88s var(--editorial-ease)}
+.motion-heading:not(.unveiled) p{opacity:0;transform:translateY(10px)}
+.motion-heading p{transition:transform .55s .17s var(--editorial-ease),opacity .42s .17s ease}
+.motion-deck:not(.unveiled) .deck-card{visibility:hidden}
+.motion-deck.unveiled .card-face{animation:poster-unveil .79s var(--reveal-delay,.18s) var(--editorial-ease) backwards}
+.motion-tiles:not(.unveiled),.motion-rows:not(.unveiled){visibility:hidden}
+.motion-tiles.unveiled .topic-button{animation:quiet-rise .7s var(--reveal-delay,0s) var(--editorial-ease) backwards}
+.motion-rows.unveiled{animation:quiet-rise .65s var(--editorial-ease) backwards}
+.motion-rows.unveiled .archive-row{animation:row-reveal .6s var(--reveal-delay,0s) var(--editorial-ease) backwards}
+.cover-art svg{transform:translate3d(0,var(--paper-shift,0px),0)}
+@keyframes poster-unveil{from{opacity:0;transform:translateY(37px) scaleY(.96);clip-path:inset(22% 0 0)}to{opacity:1;transform:none;clip-path:inset(0)}}
+@keyframes row-reveal{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@media(max-width:760px){
+  .archive-heading{flex-wrap:wrap}
+  .archive-heading h2{font-size:clamp(34px,9.4vw,58px)}
+  .with-intro .orbit-image{animation-duration:.95s}
+  .with-intro .hero h1 .headline-mask>span{animation-duration:.82s}
+}
+@media(prefers-reduced-motion:reduce){
+  .opening{display:none!important}
+  .motion-heading h2>span,.motion-heading p{opacity:1!important;transform:none!important}
+  .motion-deck .deck-card,.motion-tiles,.motion-rows{visibility:visible!important}
+  .cover-art svg{transform:none}
+}

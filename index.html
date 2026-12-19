@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#eeece3">
+  <meta name="description" content="安全现场：YG 的网络安全笔记、实验复盘与观点。">
+  <title>安全现场 / YG 的网络安全博客</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="motion.css">
+  <script>
+    try {
+      const params = new URLSearchParams(location.search);
+      if (!matchMedia("(prefers-reduced-motion: reduce)").matches &&
+          !location.hash && !params.has("post") &&
+          (params.get("motion") === "1" || !sessionStorage.getItem("field-intro-v2"))) {
+        document.documentElement.classList.add("with-intro");
+        setTimeout(() => document.documentElement.classList.remove("with-intro"), 1850);
+        sessionStorage.setItem("field-intro-v2", "1");
+      }
+    } catch {}
+  </script>
+  <script src="posts.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="motion.js" defer></script>
+</head>
+<body>
+  <div class="opening" aria-hidden="true"><i></i><i></i><div class="opening-seam"><span>FIELD NOTES / YG</span></div></div>
+  <a class="skip" href="#archive">跳至文章归档</a>
+  <header class="topbar">
+    <div class="topline shell">
+      <a href="#top" class="brand" aria-label="安全现场首页"><span class="spark">✳</span> FIELD NOTES<span class="brand-slash">/</span><span class="brand-author">YG</span></a>
+      <nav aria-label="主导航">
+        <a href="#featured">精选<span>01</span></a>
+        <a href="#archive">归档<span>02</span></a>
+        <a href="#about">关于<span>03</span></a>
+      </nav>
+      <button class="search-trigger" data-search aria-label="搜索文章（Control 或 Command 加 K）"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.6"/><path d="m15 15 4.5 4.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
+    </div>
+    <div id="progress" aria-hidden="true"></div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="hero-grid shell">
+        <div class="hero-index mono"><span><i></i> YG / INDEPENDENT SECURITY JOURNAL</span><span>VOL. 01 &nbsp; / &nbsp; 网络安全手记</span></div>
+        <div class="orbit" aria-hidden="true">
+          <img src="assets/orbit.svg" class="orbit-image" alt="">
+          <span class="orbit-label mono">FIG. 01<br>SIGNAL TRACE</span>
+          <span class="orbit-coordinate mono">[ 31° / 07° ]</span>
+        </div>
+        <div class="hero-main">
+          <h1><span class="headline-mask"><span>SECURITY</span></span><span class="headline-mask"><span>FIELD <b>NOTES</b></span></span></h1>
+          <div class="hero-sub"><strong>安全现场</strong><em>/</em><span>YG 的网络安全博客</span></div>
+          <div class="hero-meta mono">
+            <span>01 / NOTES <b>学习笔记</b></span>
+            <span>02 / LAB LOG <b>实验复盘</b></span>
+            <span>03 / OPINION <b>个人观点</b></span>
+          </div>
+        </div>
+        <div class="hero-bottom">
+          <div class="index-panel" aria-label="按栏目浏览文章">
+            <div class="panel-label mono"><span>QUICK INDEX</span><span>01–03</span></div>
+            <div class="panel-buttons">
+              <button data-jump="笔记"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M4 3 32 25 M32 3 4 25"/></svg><span>笔记</span></button>
+              <button data-jump="复盘"><svg viewBox="0 0 36 28" aria-hidden="true"><circle cx="18" cy="14" r="8" fill="currentColor" stroke="none"/></svg><span>复盘</span></button>
+              <button data-jump="观点"><svg viewBox="0 0 36 28" aria-hidden="true"><path d="M12 3v22m12-22v22"/></svg><span>观点</span></button>
+            </div>
+          </div>
+          <p>给同行和同学的网络安全手记。<br><span>记录看到了什么，也记录为什么这样判断。</span></p>
+          <a class="explore mono" href="#featured"><span>SCROLL TO EXPLORE<br><strong>向下探索</strong></span><i>↓</i></a>
+        </div>
+        <span class="registration" aria-hidden="true">+</span>
+      </div>
+    </section>
+
+    <section id="featured" class="featured">
+      <div class="shell">
+        <div class="chapter mono"><span><b>01</b> / FEATURED FILES</span><span>CURATED BY YG <i></i></span></div>
+        <div class="featured-title" data-reveal="heading">
+          <h2><span>SELECTED <em>FILES</em></span></h2>
+          <p>精选档案 <span>/</span> 从一篇笔记开始</p>
+        </div>
+        <div class="carousel" aria-label="精选文章轮播">
+          <div id="card-stage" class="card-stage" data-reveal="deck"></div>
+          <div class="deck-controls">
+            <span class="deck-hint mono">←→ &nbsp; <span>拖动、滑动或用方向键切换</span></span>
+            <div id="deck-dots" class="deck-dots" aria-label="选择精选文章"></div>
+            <div class="deck-arrows"><button id="previous" aria-label="上一张精选文章">←</button><button id="next" aria-label="下一张精选文章">→</button></div>
+          </div>
+          <div class="sr-only" id="deck-status" aria-live="polite"></div>
+        </div>
+        <div class="collection" data-reveal="tiles" aria-label="文章分类入口">
+          <button class="topic-button" data-jump="笔记"><span class="topic-code mono">01 / NOTES</span><span class="topic-icon" aria-hidden="true">×</span><strong>学习笔记</strong><span class="topic-caption">读过的概念、用过的工具，以及留给下次的例子。</span><span class="topic-link">查看笔记 ↗</span></button>
+          <button class="topic-button" data-jump="复盘"><span class="topic-code mono">02 / LAB LOG</span><span class="topic-icon" aria-hidden="true">●</span><strong>实验复盘</strong><span class="topic-caption">线索怎么串起来，哪些判断最后被证据推翻。</span><span class="topic-link">查看复盘 ↗</span></button>
+          <button class="topic-button" data-jump="观点"><span class="topic-code mono">03 / OPINION</span><span class="topic-icon" aria-hidden="true">Ⅱ</span><strong>个人观点</strong><span class="topic-caption">对研究方法、技术取舍和学习过程的想法。</span><span class="topic-link">查看观点 ↗</span></button>
+        </div>
+      </div>
+    </section>
+
+    <section id="archive" class="archive">
+      <div class="shell">
+        <div class="chapter mono"><span><b>02</b> / THE ARCHIVE</span><span>INDEX OF POSTS <i></i></span></div>
+        <div class="archive-heading" data-reveal="heading"><div><h2><span>THE ARCHIVE<i>.</i></span></h2><p><strong>文章归档</strong><span> / </span>按主题翻，也可以直接搜关键词。</p></div><button class="outline-btn" data-search>搜索文章 <span>↗</span></button></div>
+        <div class="archive-tools">
+          <div class="filters" aria-label="筛选文章">
+            <button data-filter="全部" aria-pressed="true">全部</button><button data-filter="笔记" aria-pressed="false">笔记</button><button data-filter="复盘" aria-pressed="false">复盘</button><button data-filter="观点" aria-pressed="false">观点</button><button data-filter="已收藏" aria-pressed="false">已收藏</button>
+          </div>
+          <span id="archive-count" class="mono" aria-live="polite"></span>
+        </div>
+        <div class="article-list" data-reveal="rows" id="article-list"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="about"><div class="shell footer-inner"><div data-reveal="heading"><span class="mono"><b>03</b> / ABOUT THIS SITE</span><h2><span>ABOUT<i>.</i></span></h2><p>安全现场 <span>/</span> YG</p><small>一个用来分享网络安全笔记、实验复盘与个人观点的地方。</small></div><a href="#top" class="mono to-top">回到顶部 ↑</a></div></footer>
+
+  <dialog id="search-dialog" aria-labelledby="search-title"><div class="dialog-top"><div><span class="mono">INDEX / SEARCH</span><h2 id="search-title">搜索文章</h2></div><button data-close aria-label="关闭搜索">×</button></div><label class="sr-only" for="query">输入关键词</label><input id="query" type="search" autocomplete="off" placeholder="试试「日志」「文件」或「威胁建模」" autofocus><div id="search-results"></div></dialog>
+  <dialog id="reader" aria-labelledby="read-title"><div class="reader-bar"><span class="mono">FIELD NOTES / READER</span><button data-close aria-label="关闭文章">×</button></div><article id="article-body"></article></dialog>
+</body>
+</html>
