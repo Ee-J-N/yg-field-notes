@@ -7,11 +7,16 @@
   <meta name="description" content="安全现场：YG 的网络安全笔记、实验复盘与观点。">
   <title>安全现场 / YG 的网络安全博客</title>
   <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css?v=2">
-  <link rel="stylesheet" href="motion.css?v=2">
+  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="motion.css?v=3">
+  <script>
+    if (!location.hash && !new URLSearchParams(location.search).has("post")) {
+      document.documentElement.classList.add("index-arrival");
+    }
+  </script>
   <script src="posts.js" defer></script>
-  <script src="app.js?v=2" defer></script>
-  <script src="motion.js?v=2" defer></script>
+  <script src="app.js?v=3" defer></script>
+  <script src="motion.js?v=3" defer></script>
 </head>
 <body>
   <a class="skip" href="#archive">跳至文章归档</a>
@@ -20,7 +25,17 @@
       <a href="#top" class="brand" aria-label="安全现场首页"><span class="spark">✳</span> FIELD NOTES<span class="brand-slash">/</span><span class="brand-author">YG</span></a>
       <nav aria-label="主导航">
         <a href="#featured">精选<span>01</span></a>
-        <a href="#archive">归档<span>02</span></a>
+        <div class="nav-drop">
+          <a href="#archive">归档<span>02</span></a>
+          <button class="nav-disclosure" type="button" aria-label="归档栏目" aria-expanded="false" aria-controls="archive-menu" hidden><span aria-hidden="true">⌄</span></button>
+          <div class="nav-flyout" id="archive-menu" hidden>
+            <button type="button" data-jump="全部">全部文章</button>
+            <button type="button" data-jump="笔记">学习笔记</button>
+            <button type="button" data-jump="复盘">实验复盘</button>
+            <button type="button" data-jump="观点">个人观点</button>
+            <button type="button" data-jump="已收藏">已收藏</button>
+          </div>
+        </div>
         <a href="#about">关于<span>03</span></a>
       </nav>
       <button class="search-trigger" data-search aria-label="搜索文章（Control 或 Command 加 K）"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.6"/><path d="m15 15 4.5 4.5"/></svg><span>搜索</span><kbd>Ctrl K</kbd></button>
@@ -33,7 +48,7 @@
       <div class="shell">
         <div class="chapter mono"><span><b>01</b> / FEATURED FILES</span><span>CURATED BY YG <i></i></span></div>
         <div class="featured-title">
-          <h1>SELECTED <em>FILES</em></h1>
+          <h1><span class="title-line">SELECTED <em>FILES</em></span></h1>
           <p>精选档案 <span>/</span> 从一篇笔记开始</p>
         </div>
         <div class="carousel" aria-label="精选文章轮播">
@@ -45,11 +60,45 @@
           </div>
           <div class="sr-only" id="deck-status" aria-live="polite"></div>
         </div>
-        <div class="collection" data-reveal="tiles" aria-label="文章分类入口">
-          <button class="topic-button" data-jump="笔记"><span class="topic-code mono">01 / NOTES</span><span class="topic-icon" aria-hidden="true">×</span><strong>学习笔记</strong><span class="topic-caption">读过的概念、用过的工具，以及留给下次的例子。</span><span class="topic-link">查看笔记 ↗</span></button>
-          <button class="topic-button" data-jump="复盘"><span class="topic-code mono">02 / LAB LOG</span><span class="topic-icon" aria-hidden="true">●</span><strong>实验复盘</strong><span class="topic-caption">线索怎么串起来，哪些判断最后被证据推翻。</span><span class="topic-link">查看复盘 ↗</span></button>
-          <button class="topic-button" data-jump="观点"><span class="topic-code mono">03 / OPINION</span><span class="topic-icon" aria-hidden="true">Ⅱ</span><strong>个人观点</strong><span class="topic-caption">对研究方法、技术取舍和学习过程的想法。</span><span class="topic-link">查看观点 ↗</span></button>
+        <div class="ticker" aria-label="文章主题速览">
+          <span class="ticker-label mono">本期主题</span>
+          <div class="ticker-viewport">
+            <div class="ticker-track">
+              <ul class="ticker-set"><li>读懂 HTTP 日志</li><li>检查文件结构</li><li>轻量威胁建模</li><li>补齐告警上下文</li></ul>
+            </div>
+          </div>
+          <button class="ticker-toggle" type="button" aria-label="暂停主题滚动" aria-pressed="false" hidden>暂停</button>
         </div>
+        <div class="collection">
+          <div class="collection-heading"><span class="mono" id="rail-title">按栏目浏览</span><div class="rail-arrows"><button type="button" data-pan="-1" aria-controls="topic-rail" aria-label="向左滚动栏目" disabled>←</button><button type="button" data-pan="1" aria-controls="topic-rail" aria-label="向右滚动栏目">→</button></div></div>
+          <div class="topic-rail" id="topic-rail" aria-labelledby="rail-title" tabindex="0" data-reveal="tiles">
+            <button class="topic-button" data-jump="笔记"><span class="topic-code mono">01 / NOTES</span><span class="topic-icon" aria-hidden="true">×</span><strong>学习笔记</strong><span class="topic-caption">读过的概念、用过的工具，以及留给下次的例子。</span><span class="topic-link">查看笔记 ↗</span></button>
+            <button class="topic-button" data-jump="复盘"><span class="topic-code mono">02 / LAB LOG</span><span class="topic-icon" aria-hidden="true">●</span><strong>实验复盘</strong><span class="topic-caption">线索怎么串起来，哪些判断最后被证据推翻。</span><span class="topic-link">查看复盘 ↗</span></button>
+            <button class="topic-button" data-jump="观点"><span class="topic-code mono">03 / OPINION</span><span class="topic-icon" aria-hidden="true">Ⅱ</span><strong>个人观点</strong><span class="topic-caption">对研究方法、技术取舍和学习过程的想法。</span><span class="topic-link">查看观点 ↗</span></button>
+            <button class="topic-button" data-jump="全部"><span class="topic-code mono">04 / ALL POSTS</span><span class="topic-icon" aria-hidden="true">↗</span><strong>全部文章</strong><span class="topic-caption">按日期翻看完整归档。</span><span class="topic-link">打开归档 ↗</span></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="method" class="story" aria-labelledby="method-title">
+      <div class="shell">
+        <div class="chapter mono"><span>FIELD GUIDE / HTTP 日志示例</span><span>01 — 03</span></div>
+        <h2 id="method-title">一条超时请求，怎么查？</h2>
+        <p class="story-intro">以一条示例日志为线索，从记录现象走到写下结论。</p>
+        <div class="story-layout">
+          <aside class="story-console" aria-hidden="true" hidden>
+            <div class="story-console-bar mono"><span>REQUEST TRACE</span><span id="story-counter">01 / 03</span></div>
+            <div class="story-window"></div>
+            <div class="story-meter"><i></i><i></i><i></i></div>
+          </aside>
+          <ol class="story-steps">
+            <li class="story-step"><span class="story-label mono">01 / 记录现象</span><h3>先说清哪一次请求超时</h3><p>记下时间、时区、路径和状态码。这个示例里，浏览器收到的是 504。</p><code class="story-example">14:21:08Z · GET /notes · 504</code></li>
+            <li class="story-step"><span class="story-label mono">02 / 核对证据</span><h3>用请求 ID 串起两份日志</h3><p>代理和应用都找到了相同的请求 ID。把两处日志放到同一条时间线上，再对比各自的耗时。</p><code class="story-example">req-0142 · proxy ↔ app</code></li>
+            <li class="story-step"><span class="story-label mono">03 / 写下结论</span><h3>指出已知，也留下待查项</h3><p>目前只确认了代理等待上游响应超时，应用内部慢在哪，还需要补查。</p><code class="story-example">已知：上游响应超时 · 待查：应用内耗时</code></li>
+          </ol>
+        </div>
+        <a href="?post=http-trace" class="outline-btn story-link" data-open="http-trace">读完整笔记 <span>↗</span></a>
       </div>
     </section>
 
